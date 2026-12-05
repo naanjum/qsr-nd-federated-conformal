@@ -1,0 +1,24 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg
+.ipynb_checkpoints/
+
+# generated experiment outputs - reproducible from scripts, not source
+outputs/reports/*.json
+outputs/reports/*.md
+outputs/figures/*.png
+outputs/cache/*
+
+# real PhysioNet data - large, not checked in, fetched via configs/afdb.yaml
+data/afdb/
+
+.venv/
+venv/
+.DS_Store

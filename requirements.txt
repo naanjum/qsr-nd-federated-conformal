@@ -1,0 +1,16 @@
+# Core dependencies. Prefer `pip install -e .[dev,afdb]` (pyproject.toml) -
+# this file is provided for environments/tools that expect a requirements.txt.
+numpy>=1.24
+scipy>=1.10
+scikit-learn>=1.2
+pandas>=2.0
+matplotlib>=3.7
+pyyaml>=6.0
+
+# dev
+pytest>=7.0
+pytest-cov>=4.0
+ruff>=0.6
+
+# optional: only needed for real MIT-BIH AFDB data (scripts/*.py --source afdb)
+wfdb>=4.0

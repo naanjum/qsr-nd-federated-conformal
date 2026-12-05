@@ -1,0 +1,32 @@
+# Real-data configuration for MIT-BIH AFDB (23 subjects). Requires the
+# optional `wfdb` dependency and either pre-downloaded records under
+# afdb.data_dir or afdb.download: true (needs network access to PhysioNet).
+
+afdb:
+  data_dir: "./data/afdb"
+  download: false
+  fs: 250.0
+  epoch_s: 1800.0            # 30-minute epochs
+  min_labelled_fraction: 0.5
+  n_subwindows: 5
+  min_beats_per_subwindow: 3
+  train_frac: 0.6
+  calib_frac: 0.2
+  min_per_split: 3
+
+experiment:
+  alpha: 0.10
+  n_rounds: 30
+  n_local_epochs: 20
+  lr: 0.05
+  l2: 0.001
+  dropout_rate: 0.0
+  calib_dropout_rate: null
+  comm_cap: null
+  min_test_epochs: 3     # AFDB clients have far fewer epochs than synthetic data
+  seed: 0
+
+sweep:
+  dropout_rates: [0.0, 0.1, 0.2, 0.3, 0.5]
+  comm_caps: [null, 10, 5, 2]
+  seeds: [0, 1, 2]

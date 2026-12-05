@@ -1,0 +1,27 @@
+# Default experiment configuration. Every field here maps 1:1 onto
+# qsrnd.eval.pipeline.ExperimentConfig / data-generation kwargs; scripts load
+# this file and let CLI flags override individual fields.
+
+data:
+  n_clients: 25
+  n_epochs_per_client: 80
+  windows_per_epoch: 25
+  signal_strength: 0.85
+  seed: 0
+
+experiment:
+  alpha: 0.10          # target miscoverage -> nominal 90% coverage
+  n_rounds: 30
+  n_local_epochs: 20
+  lr: 0.05
+  l2: 0.001
+  dropout_rate: 0.0
+  calib_dropout_rate: null   # null = same as dropout_rate
+  comm_cap: null             # null = uncapped (send full calibration residuals)
+  min_test_epochs: 5
+  seed: 0
+
+sweep:
+  dropout_rates: [0.0, 0.1, 0.2, 0.3, 0.5]
+  comm_caps: [null, 50, 20, 5, 1]   # null = full/uncapped
+  seeds: [0, 1, 2]                  # replicate seeds averaged/pooled per grid cell
